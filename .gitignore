@@ -1,0 +1,4 @@
+node_modules/
+scrape.log
+debug-*.png
+.env
