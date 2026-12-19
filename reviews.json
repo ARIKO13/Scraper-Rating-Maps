@@ -1,0 +1,11 @@
+{
+  "average": 5,
+  "total": 2,
+  "pct": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 100},
+  "updated_at": "2026-12-19T13:45:00Z",
+  "place_name": "JLA Convection",
+  "reviews": [
+    {"name": "Malik", "badge": "Local Guide · 3 ulasan · 2 foto", "rating": 5, "comment": "", "date": "8 bulan lalu", "order": 2},
+    {"name": "Muhammad Erwin", "badge": "1 ulasan", "rating": 5, "comment": "Okee", "date": "10 bulan lalu", "order": 1}
+  ]
+}
