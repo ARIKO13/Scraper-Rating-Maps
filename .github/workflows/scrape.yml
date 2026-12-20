@@ -1,0 +1,42 @@
+name: Scrape Google Maps Reviews
+
+on:
+  schedule:
+    # 17:00 UTC = 00:00 WIB (tengah malam, 1x sehari)
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ambil rating & ulasan via SerpApi
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          DATA_ID: '0x2e69ef349a817363:0x92ca2498dad37e2e'
+        run: python serpapi_scrape.py
+
+      - name: Commit & push reviews.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -s reviews.json ]; then
+            git add reviews.json
+            if git diff --cached --quiet; then
+              echo "reviews.json tidak berubah, skip commit"
+            else
+              git commit -m "Auto-update reviews.json [serpapi]"
+              git push
+            fi
+          else
+            echo "reviews.json tidak dibuat, skip commit"
+          fi
